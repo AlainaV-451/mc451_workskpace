@@ -1,0 +1,124 @@
+# Codebook
+
+<!--
+WHAT GOES HERE
+
+Paste your final codebook: every variable, with its definition, its codes, and its coding
+rules. Your Methods section points readers here ("The full codebook is in Appendix A").
+If your codebook is a Word file, open it, select everything, copy, and paste it here; the
+headings and lists come across as text you can tidy.
+-->
+Study overview
+This study aims to explore the relationship between media type, media platform, and how
+engagement differs based on those variables. It aims to 1) test whether there is a
+relationship between type of media post and the number of direct comments, and 2) test
+the hypothesis that average comment length will be greater on Youtube than Instagram. It
+will collect English-language comments from YouTube and Instagram posts from the
+month of October 2026.
+
+Unit of analysis
+A coded item is one YouTube or Instagram comment. It does not include replies.
+
+Variables
+
+Variable 1: Platform
+Element 	Your entry
+Conceptual definition and source 	The platform is the channel through which
+the media reaches its audience.
+Operational definition 	If the content was posted on YouTube, it is
+coded as YouTube. If it was posted on
+Instagram, it is coded as Instagram.
+Level of measurement, and what it allows
+Nominal. Two named categories with no
+order between them. Allows the two
+categories to be compared. Rules out any
+other platforms or any mixing of data from
+the two platforms.
+Element 	Your entry
+Coded values 	0=YouTube. 1=Instagram.
+Edge-case decision rules
+1. If the same piece of content was
+posted by the same creator on both
+platforms, YouTube takes
+precedence; it is coded 0 and the
+comments are taken from the
+YouTube post.
+2. Content posted on one platform and
+shared to another will be coded as
+whichever platform it was originally
+posted on, not the platform of the
+reshare.
+
+Variable 2: Media Type
+Element 	Your entry
+Conceptual definition and source 	Which type of media is the content?
+Operational definition 	Video content is coded as video, photo
+content is coded as photo.
+Level of measurement, and what it allows 	Nominal. Two named categories, allows
+them to be compared, rules out ordering of
+categories.
+Coded values 	0=Photo. 1=Video.
+Edge-case decision rules
+1. A photo carousel post with or
+without music will be coded as 0.
+2. If a video is a slideshow of photos, it
+is coded as 1, as long as the
+slideshow continues without
+interaction (click or swipe) from the
+viewer.
+
+Variable 3: Word Count
+Element 	Your entry
+Conceptual definition and source 	The length of the comment.
+Operational definition 	The number of words in the comment.
+Level of measurement, and what it allows 	Ratio. Allows for mean & median to be
+collected from the data.
+Coded values 	Any whole number greater than or equal to 0.
+Edge-case decision rules
+1. Emojis are not counted as words. If a
+comment only contains emojis, it is
+coded as 0.
+2. An abbreviated slang term such as
+omg or wtf is coded as one word.
+
+Variable 4: Comment’s intended recipient
+Element 	Your entry
+Conceptual definition and source 	Whether the comment is directed at the creator or broadcast to the comments section.
+Operational definition 	 if the comment contains the creator’s name, a greeting such as “hey girl” or second-person addresses like “you, your”, it is coded as direct. If it isn’t directed at anyone in particular, it is coded as broadcast. If it includes another commenter’s name it is directed at another commenter. If it doesn’t fit any of these categories it will be coded as unclassifiable.
+Level of measurement, and what it allows 	Nominal. Four named categories with no order between them.
+Coded values 	1=Direct. 2=Broadcast. 3=Directed at another commenter. 4=Unclassifiable.
+Edge-case decision rules
+1. Emoji-only comments are coded 2.
+2. Shortened words such as “u, ur” will
+still be considered 2nd-person
+address so the comment will be
+coded 1.
+3. Comments not in English or
+containing unreadable text or spam
+will be coded 4.
+
+Decision rules for the whole codebook
+1. If the content does not fall under the categories of video or photo, its data will not be
+collected.
+2. If the post is a reshare from a different platform, it will be excluded.
+3. If a comment addresses the creator but also contains broadcast language, the
+directed part takes precedence, so it is coded 1.
+4. A post the creator was tagged in will not be collected.
+
+Examples
+Variable and value 	Two or three examples from your material
+Variable 1, value 0 	All comments from YouTube
+Variable 1, value 1 	All comments from Instagram
+Variable 2, value 0     All comments on photo posts
+Variable 2, value 1     All comments on video posts
+Variable 3, value: 20   “Not a huge halloween person (It's just not a big thing here), but spooky grungy palettes always have my heart”
+Variable 3, value: 6    “So many beauties! thanks for sharing”
+Variable 4, value 1     (a) “I'd love to see you rank your collabs!!!”
+(b) “I love your hair and makeup. Purple is so good on you.”
+Variable 4, value 2     (a) “Such gorgeous picks!”
+(b) “early gaaangg”
+Variable 4, value 3     Did not find any
+Variable 4, value 4     Did not find any
+
+Single-coder note
+I am the only coder for this study, so every reliability claim is about my own consistency and stability, not agreement between coders.

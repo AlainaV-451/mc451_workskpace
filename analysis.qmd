@@ -1,0 +1,148 @@
+
+```{r}
+# ---- Load the tidyverse, the course package, and the course data ----
+# Load both packages once, at the top of the script.
+library(tidyverse)
+library(v2v)
+
+# Print big numbers in full (20000000, not 2e+07) for the rest of this session. Very small
+# p-values still print the usual way (< 2e-16), so test results look like the course pages.
+options(scipen = 10)
+
+# The course corpus: one row per chat message, and one row per stream snapshot.
+# These lines print nothing.
+chat <- twitch_chat()
+streams <- twitch_streams()
+
+# Look at every column of each: its name, its type, and its first values.
+glimpse(chat)
+glimpse(streams)
+```
+
+```{r}
+# ---- Load the tidyverse, the course package, and your saved analysis file ----
+# Print big numbers in full (20000000, not 2e+07) for the rest of this session. Very small
+# p-values still print the usual way (< 2e-16), so test results look like the course pages.
+options(scipen = 10)
+
+# Read the RDS file you saved in the wrangling step and name it analysis. Prints nothing.
+analysis <- read_rds("data/twitch_analysis.RDS")
+
+# Look at every column: its name, its type, and its first values.
+glimpse(analysis)
+```
+
+```{r}
+# ---- Frequency table: count() and a percent column ----
+# Count each channel type, then add each count's share of the total, in percent.
+analysis %>%
+  count(channel_type, sort = TRUE) %>%
+  mutate(percent = round(100 * n / sum(n), 1))
+```
+
+```{r}
+# ---- Summary by group: group_by() and summarize() ----
+# For each channel type: how many messages, and the mean, median, and standard deviation
+# of message_length. Rows with no channel type are dropped first.
+analysis %>%
+  filter(!is.na(channel_type)) %>%
+  group_by(channel_type) %>%
+  summarize(
+    n = n(),
+    mean = mean(message_length, na.rm = TRUE),
+    median = median(message_length, na.rm = TRUE),
+    sd = sd(message_length, na.rm = TRUE)
+  )
+```
+
+```{r}
+#| fig-alt: "YOUR TURN: A bar chart showing the ten most-streamed categories, with category on the Y-axis and stream snapshots on the X-axis; art is at the top with most streams, and World of Warcraft is at the bottom with the least streams out of the ten."
+# ---- Bar chart: one bar per category ----
+# Count the stream snapshots in each game, biggest first, keep the top ten, then draw one bar
+# per game, longest at the top. Inside ggplot() the pieces join with +, not the pipe. The bars
+# share one color: the axis already names each game, and the course palette stops at 8 colors.
+streams %>%
+  filter(!is.na(game)) %>%
+  count(game, sort = TRUE) %>%
+  head(10) %>%
+  ggplot(aes(x = fct_reorder(game, n), y = n)) +
+  geom_col() +
+  coord_flip() +
+  # Write the counts with commas (12,000), not 12000.
+  scale_y_continuous(labels = scales::label_comma()) +
+  labs(
+    title = "Most-streamed categories",
+    x = NULL,
+    y = "Stream snapshots",
+    caption = "Source: v2v package, November 2018 Twitch collection",
+    alt = "A bar chart showing the ten most-streamed categories, with category on the Y-axis and stream snapshots on the X-axis; art is at the top with most streams, and World of Warcraft is at the bottom with the least streams out of the ten."
+  ) +
+  v2v::theme_v2v()
+
+# Save the chart to a picture file in your figures folder.
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/top-games-bar.png", width = 7, height = 5)
+```
+
+```{r}
+#| fig-alt: "A line chart showing the number of concurrent viewers by game category over time."
+# ---- Line chart: a total over time ----
+# The course package ships the stream snapshots already bucketed into six-hour blocks, with
+# the five biggest game categories kept and the rest lumped into "Other", and the viewers
+# in each block added up. Run ?twitch_viewers_over_time to read how it was built. Prints nothing.
+viewers_over_time <- twitch_viewers_over_time()
+
+# One line per game category: time on the x axis, summed viewers on the y, color by category.
+# A line implies order, so it is right for time and wrong for unordered groups. Inside ggplot()
+# the pieces join with +, not the pipe.
+viewers_over_time %>%
+  ggplot(aes(x = six_hour, y = total_viewers, color = category)) +
+  geom_line(linewidth = 0.9) +
+  # Write the viewer counts with commas (20,000,000), not in scientific notation (2.0e+07).
+  scale_y_continuous(labels = scales::label_comma()) +
+  labs(
+    title = "Concurrent viewers by game category",
+    x = "Date (UTC, six-hour buckets)",
+    y = "Total viewers in bucket",
+    color = "Category",
+    caption = "Source: v2v package, November 2018 Twitch collection",
+    alt = "A line chart showing the number of concurrent viewers by game category over time."
+  ) +
+  v2v::scale_colour_v2v() +
+  v2v::theme_v2v()
+
+# Save the chart to a picture file in your figures folder.
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/viewers-over-time-line.png", width = 7, height = 5)
+```
+
+```{r}
+#| fig-alt: "A histogram showing message length for gaming and non-gaming channels."
+# ---- Grouped histogram: two groups overlaid ----
+# Each bar shows the SHARE of a group's messages whose length falls in a 5-character band, not
+# the count, so a small group and a big group draw to the same height and their shapes can be
+# compared. (Non-gaming channels are about one message in ten here; by count they would barely
+# show.) Rows with no channel label or no message length are dropped first, and lengths are
+# capped at 120 for the picture only. position = "identity" puts both groups on the same
+# baseline, and alpha makes each one see-through so the overlap shows.
+analysis %>%
+  filter(!is.na(is_gaming), !is.na(message_length)) %>%
+  mutate(length_shown = pmin(message_length, 120)) %>%
+  ggplot(aes(x = length_shown, y = after_stat(density * width), fill = is_gaming)) +
+  geom_histogram(binwidth = 5, position = "identity", alpha = 0.55) +
+  v2v::scale_fill_v2v() +
+  labs(
+    title = "Message length by channel type",
+    subtitle = "Share of each group's messages, lengths capped at 120 characters",
+    x = "Message length (characters, capped at 120)",
+    y = "Share of the group's messages",
+    fill = "Gaming channel",
+    caption = "Source: v2v package, November 2018 Twitch collection",
+    alt = "A histogram showing message length for gaming and non-gaming channels."
+  ) +
+  v2v::theme_v2v()
+
+# Save the chart to a picture file in your figures folder.
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/message-length-grouped-histogram.png", width = 7, height = 5)
+```

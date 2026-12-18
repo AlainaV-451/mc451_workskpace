@@ -1,0 +1,48 @@
+# Discussion
+
+<!--
+WHAT GOES HERE (Discussion row, 50 points)
+
+Now say what the results mean. The rubric looks for each heading below.
+-->
+
+## Answering the Question
+
+<!--
+Write here: the answer to the question your Introduction asked, in your first sentence.
+Then what your theory expected, and whether the result fits it.
+-->
+In response to the earlier question, the results show that there is some relationship between the social media platform and medium, and the richness of engagement in the comments.
+
+RQ1: Is there a relationship between platform, medium, and number of direct comments?
+The results show that the distribution of direct and broadcast comments differs between YouTube videos and Instagram photos, with YouTube video comment distribution being about half and half, while Instagram photos had a higher percentage of broadcast comments.
+This suggests richer engagement with the creator on YouTube videos, because viewers feel connected enough to the creator to leave a comment directed at them, rather than just broadcasting their thoughts to the rest of the audience.
+This richer connection fits with media richness theory, which predicts that richer forms of media will deliver more complex messages more effectively, and therefore draw more complex engagement, likely leading to deeper connection between audience and creator.
+
+H1: Average comment length will be greater on Youtube videos than Instagram photos.
+The results show that the average comment word count was significantly higher for YouTube videos than Instagram photos, with YouTube comments averaging 31 words and Instagram comments averaging 7 words.
+This supports the hypothesis that richer media (video) leads to richer engagement (longer comments), aligning with media richness theory.
+
+## Significance and Size
+
+<!--
+Write here: whether the result was statistically significant, and, separately, how big the
+effect is in practice. Describe the effect size accurately: a small effect is small, even
+when p is below .05.
+-->
+RQ1 Result: The relationship between medium/platform and number of direct comments was statistically significant, though the effect size was small. This suggests that while there is a relationship, its practical impact may be limited.
+
+H1 Result: The results showed a statistically significant relationship between comment word count and medium/platform. The effect size was large, strongly supporting the hypothesis that comments on YouTube videos will tend to be longer than comments on Instagram photos.
+
+## Limits
+
+<!--
+Write here: the study's limits, stated honestly. Include:
+- the single-coder design: one person coded every case,
+- the second-coder counterfactual: what a second coder would have added, and which of your
+  findings is most at risk without one.
+-->
+I am the only coder for this study, so every reliability claim is about my own consistency and stability, not agreement between coders.
+With a second coder, I would double-code 50 comments, 20% of the sample, and then report Krippendorff’s alpha for each variable. I would train the coder with 30 practice comments from outside the sample, and settle any disagreement against the written rule.
+The finding most at risk would be Q1, the relationship between media type and direct comments, because it relies on variable 4, intended recipient of the comment, which is the variable that requires the most judgement.
+The largest limitation with the results of this study is that while I included medium and platform as two separate variables, the two are directly tied together, with each video comment being from YouTube and each photo comment being from Instagram. Without isolating those two variables, we cannot determine whether the differences in engagement were due to the medium or the platform. If I were to repeat the study with more time and resources, I would isolate those two variables, drawing video and photo comment samples from each platform.

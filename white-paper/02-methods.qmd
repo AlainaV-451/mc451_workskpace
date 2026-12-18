@@ -1,0 +1,58 @@
+# Methods
+
+## Unit of Analysis
+
+The unit of analysis for this study is one comment on an influencer post.
+
+## Data Source
+
+The social media posts that the comments were collected from are either photos or videos, with photo post comments being collected from Instagram and video posts being collected from YouTube. The posts come from five influencers who are active on both platforms, and the comments were posted between October 1st, 2026, and November 14, 2026. Only original comments were collected, so no comment replies are included in the dataset. Comments that were not in English were also excluded from the dataset, as they would not be able to be coded for richness. Usernames were not collected.
+
+## Sample
+
+Each of the 5 influencers have a YouTube and an Instagram account. The 25 most recent
+comments are drawn from 5 comments sections, multiplied by the 2 platforms, for a total of 250
+comments. Where there are less than 25 comments, I simply take all that are there at the time of
+collection. Sorting the comments by most recent and selecting the most recent 25 comments
+ensures there is no bias in the selection. This works for my research question and hypothesis
+because I am comparing patterns in commenting behavior between the two platforms, so I will
+have 125 comments from each platform, but from the same five influencers so that any
+differences observed are not due to different influencer communities.
+
+## The Codebook
+
+The codebook is a detailed document that outlines each variable being measured, as well as the following for each variable: conceptual definition, operational definition, level of measurement, coded values, and edge-case rules. The full codebook is in Appendix A.
+Variable 1- Platform: The platform on which the comment was posted, either Instagram or YouTube.
+Variable 2- Media type: The type of post the comment was made on, either a photo or a video.
+Variable 3- Word Count: The number of words in the comment, measured as a continuous variable.
+Variable 4- Intended recipient: Whether the comment is directed at the influencer or broadcast to the comments section as a whole.
+
+## Cases That Did Not Fit
+
+1. Hyphenated words: a hyphenated word should be counted as one word rather than two.
+
+2. Numerals: a number, no matter how many digits, counts as one word. If it includes a symbol (example: $50) it’s still counted as one word.
+
+3. Typos: if it’s clear that a commenter forgot to hit space between two words, it should still be counted as two words. If they clearly spaced in the middle of a word, it should be counted as one.
+
+4. Stray punctuation marks: a stray punctuation mark should not be counted as a word.
+
+5. Sign-off: if a commenter ends their comment with “X” or “xx”, it is counted as a word.
+
+6. Emojis & emoji-only comments: emojis were not counted in the word count, and an emoji-only comment was coded as a word count of 0 and its intended recipient coded as "broadcast".
+
+7. An abbreviation or shortened word (“u”, “lol”) is counted as one word.
+
+## Preparing the Data
+
+I created the coding sheet and coded the sample of 231 comments by hand. Then, the data was loaded into R and checked to verify no values were missing. The data was then cleaned and prepared for analysis by renaming the variables to be more descriptive, and converting the platform and media type variables to factors. The codes were then joined onto the analysis table.
+
+## Reliability
+
+A pilot sample of 20 items was coded (11/14/26) and coded again (11/16/26) in a new sheet with the first codes hidden.
+
+Variables 1, 2, and 4 had 100% agreement between the two passes. Variable 3 had 85% agreement, with 17 out of the 20 items being coded the same on both passes.
+
+Each disagreement on variable 3 came from a scenario not covered by a rule, so I created a new rule for each case (edge cases 1-5).
+
+I am the only coder for this project, so these figures measure my own consistency, not agreement between coders.

@@ -1,0 +1,21 @@
+# Introduction
+
+## The Question
+
+How does the medium of influencer post affect the richness of engagement it receives? This question is worth asking because understanding the relationship between post type and engagement can help marketers and influencers optimize their content strategies for better audience interaction.
+The knowledge from this research contributes to overall knowledge of how users engage with different types of social media, which is useful for both advertisers and content creators. Using this information they can make decisions about what medium and platform will draw longer replies and more directed responses, indicating stronger connection and engagement.
+
+## What Earlier Studies Found
+
+Previous studies have shown that different types of social media content can elicit varying levels of engagement, but there is limited research specifically focusing on influencer posts and their engagement metrics. Native advertising, which is advertising that blends in with the content of the platform, has been shown to have a significant relationship with consumer engagement (Sussman et al., 2023). People assign meaning to social media engagement, following a set of "social rules" which advertisers and editors use to their advantage (Dvir-Gvirsman, 2025; Scharlach & Hallinan, 2023). Research also finds that emotional factors such as fear of missing out (FOMO) significantly influence engagement with social media content (Doktorova et al., 2025).
+Each of these studies contributes to a larger knowledge and understanding about social media engagement and user behavior, and my research aims to build upon this by examining the role of medium and platform in shaping engagement with influencer posts.
+
+## The Theory
+
+The theoretical framework that I will be viewing this project through is media richness theory, which states that different forms of media are more rich than others, and richer forms of media deliver more complex messages more effectively. A video is more rich than a photo, so this theory would predict that its messages will be more complex and delivered more effectively. Therefore, it could follow that more complex messages draw more complex, rich engagement. Media richness theory was originally developed throughout the 1980s-1990s (Daft & Lengel, 1986; Valacich et al., 1994; Dennis & Kinney, 1998; Carlson & Zmud, 1999), when media was much different than it is today. Further research is needed on media richness theory in modern social media. My study will test if the theory holds with modern social media, by looking at people’s online behavior between two modern social media platforms.
+
+## Research Questions and Hypotheses
+
+Q1: Is there a relationship between platform, medium, and number of direct comments?
+
+H1: Average comment length will be greater on Youtube videos than Instagram photos.

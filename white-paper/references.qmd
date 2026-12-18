@@ -1,0 +1,27 @@
+# References {.unnumbered}
+
+<!--
+WHAT GOES HERE (Abstract and references row, 20 points, shared with index.qmd)
+
+Paste your reference list here, one entry per paragraph, in alphabetical order.
+- At least twelve sources, at least eight of them peer-reviewed articles reporting original
+  research. Textbooks, industry reports, and trade coverage count toward the twelve only.
+- One citation style, the one you named on the first page, used for every entry.
+- Every source you cite in the paper is in this list, and every entry here is cited.
+-->
+
+Carlson, J. R., & Zmud, R. W. (1999). Channel expansion theory and the experiential nature of media richness perceptions. Academy of Management Journal, 42(2), 153-170.
+
+Daft, R. L., & Lengel, R. H. (1986). Organizational information requirements, media richness and structural design. Management Science, 32(5), 554-571.
+
+Dennis, A. R., & Kinney, S. T. (1998). Testing media richness theory in the new media: The effects of cues, feedback, and task equivocality. Information Systems Research, 9(3), 256-274.
+
+Doktorova, D., Elmghari, S., & Tokovská, M. (2025). SOCIAL MEDIA ENGAGEMENT AND IDENTITY: THE LONELINESS AND FOMO EXPERIENCE OF YOUNG PEOPLE. Communication Today, 16(1), 138-155. https://www.proquest.com/scholarly-journals/social-media-engagement-identity-loneliness-fomo/docview/3196653428/se-2
+
+Dvir-Gvirsman, S. (2025). The meaning of like: How social-media editors and users make sense of social media engagement. Journalism Practice, 19(5), 1017–1034. https://doi.org/10.1080/17512786.2023.2228782
+
+Scharlach, R., & Hallinan, B. (2023). The value affordances of social media engagement features. Journal of Computer-Mediated Communication, 28(6), 1–11. https://doi.org/10.1093/jcmc/zmad040
+
+Sussman, K. L., Bright, L. F., & Wilcox, G. B. (2023). Digital consumer engagement: examining the impact of native advertising exposure in a social network. Journal of Research in Interactive Marketing, 17(4), 544–561. https://doi.org/10.1108/JRIM-10-2021-0265
+
+Valacich, Mennecke, Wachter, & Wheeler. (1994). Extensions to media richness theory: A test of the task-media fit hypothesis. Proceedings of the Twenty-Seventh Hawaii International Conference on System Sciences HICSS-94, 11–20. https://doi.org/10.1109/hicss.1994.323504

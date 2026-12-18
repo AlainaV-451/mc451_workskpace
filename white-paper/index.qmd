@@ -1,0 +1,20 @@
+# Abstract {.unnumbered}
+
+<!--
+WHAT GOES HERE (Abstract and references row, 20 points, shared with references.qmd)
+
+Write this part last, after the other sections are done.
+
+- 150 to 250 words, in one paragraph, under the Abstract heading above.
+- Four parts, one or two sentences each: your question, your method, your main finding,
+  and what the finding means.
+- Then, on its own line below the abstract, name your citation style in one sentence,
+  for example: References follow APA 7th edition.
+  The rubric asks for the style to be named on this first page.
+
+Also change two lines in _quarto.yml (the file at the top of this folder):
+title: "Your White Paper's Title"  and  author: "Your Name".
+
+These gray notes between the arrow marks never show in your paper. Delete them when you are
+done, or leave them: they cost nothing.
+-->

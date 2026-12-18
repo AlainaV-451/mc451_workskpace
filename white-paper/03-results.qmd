@@ -1,0 +1,197 @@
+# Results
+
+<!--
+WHAT GOES HERE (Results row, 50 points)
+
+Report what you found without saying what it means. The meaning goes in the Discussion.
+The rubric looks for:
+- descriptive statistics for every coded variable,
+- the test, with its degrees of freedom, p-value, and effect size,
+- at least three qualitative themes, each with examples from your material,
+- at least two figures and one table, each numbered, with a caption, with alt text for the
+  figures, and named in your text by number ("Figure 3.1 shows ...").
+
+HOW TO PASTE CODE
+1. Copy a chunk from your worksheet: from its first line, three backticks and {r}, down to its
+   closing three backticks.
+2. Paste it under the heading where its output belongs.
+3. To see the result, render the paper (README.md, Step 6).
+
+The setup chunk just below loads the packages for this whole file. Paste the line from your
+worksheet that reads your data file into it, under the two library() lines. Your worksheet's
+line works here unchanged, because code in this paper runs from your workspace's top folder.
+-->
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+library(v2v)
+
+```
+
+## Descriptive Statistics
+
+<!--
+Write here: the counts or averages for every variable you coded, in sentences.
+-->
+Variables 1 and 2: there were a total of 106 comments from Instagram photos, and a total of 125 comments from youtube videos.
+Variable 3: the total average word count for all 231 comments was approximately 20 words. The average word count for instagram photo comments was 7 words, and the average word count for youtube video comments was approximately 31 words.
+Variable 4: there were a total of 132 comments broadcast to the comments section, and a total of 99 comments directed at the influencer. The youtube video comments had a total of 62 broadcast comments and 63 directed comments, while the instagram photo comments had a total of 70 broadcast and 36 directed comments.
+
+<!--
+THE TABLE. Paste the chunk that makes your table, then add two lines at the top of the chunk,
+right under its first line. Then type  %>%  at the end of its last line, and add one more line
+under it:  knitr::kable()  so it prints as a table. The two lines at the top, which you change
+to fit your table:
+#| label: tbl-counts
+#| tbl-cap: "How often each code appeared."
+The label must start with tbl- . In your text, write @tbl-counts and the rendered paper
+shows the table's number, such as "Table 3.1", as a link.
+-->
+```{r}
+#| label: tbl-counts
+#| tbl-cap: "How often each code appeared."
+# ---- Load the tidyverse, the course package, and your data file ----
+# Print big numbers in full (20000000, not 2e+07) for the rest of this session. Very small
+# p-values still print the usual way (< 2e-16), so test results look like the course pages.
+options(scipen = 10)
+
+# Read the Excel sheet and name it research_methods_data. readxl comes with the tidyverse but is not
+# loaded by library(tidyverse), so it is named in full. Prints nothing.
+# clean_names() then rewrites the column names in lower case with underscores (Pass 1 becomes
+# pass_1), so you can type them without backticks.
+research_methods_data <- readxl::read_excel("research_methods_data.xlsx", sheet = "Data") %>%
+  janitor::clean_names()
+
+research_methods_data %>%
+  select(platform, media_type, number_of_words, intended_recipient) %>%
+  glimpse() %>%
+  knitr::kable()
+```
+
+```{r}
+#| label: tbl-word-summary
+#| tbl-cap: "Number of words by media type."
+# ---- Summary by group: number_of_words for each value of media_type ----
+# For each value of media_type: how many rows, and the mean, median, and standard deviation of
+# number_of_words. Rows with no media_type are dropped first; na.rm = TRUE skips a missing number_of_words.
+research_methods_data %>%
+  filter(!is.na(media_type)) %>%
+  group_by(media_type) %>%
+  summarize(
+    n = n(),
+    mean = mean(number_of_words, na.rm = TRUE),
+    median = median(number_of_words, na.rm = TRUE),
+    sd = sd(number_of_words, na.rm = TRUE)
+  ) %>%
+  knitr::kable()
+```
+
+
+## Figures
+
+<!--
+Paste each figure's chunk here, one under the other. Add three lines at the top of each chunk,
+right under its first line, and change them to fit your figure:
+#| label: fig-codes
+#| fig-cap: "Share of posts carrying each code."
+#| fig-alt: "A bar chart. The tallest bar is ..., the shortest is ...."
+The label must start with fig- and each label must be different. In your text, write
+@fig-codes and the rendered paper shows the figure's number, such as "Figure 3.1", as a link.
+Then write one sentence under each figure that says what it shows.
+-->
+
+```{r}
+#| label: fig-words
+#| fig-cap: "Distribution of number of words per comment."
+#| fig-alt: "A histogram showing the distribution of number of words per comment."
+# ---- Histogram: how number_of_words is spread out ----
+# Each bar counts the rows whose number_of_words falls in its band. bins = 30 draws 30 bars; change
+# it to see more or fewer. Rows with no value are dropped first.
+research_methods_data %>%
+  filter(!is.na(number_of_words)) %>%
+  ggplot(aes(x = number_of_words)) +
+  geom_histogram(bins = 30) +
+  # Write the counts with commas (12,000), not 12000.
+  scale_y_continuous(labels = scales::label_comma()) +
+  labs(
+    title = "Number of words per comment",
+    x = "Comments",
+    y = "Number of words",
+    alt = "A histogram showing the distribution of number of words per comment."
+  ) +
+  v2v::theme_v2v()
+
+# Save the chart to a picture file in your figures folder.
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/number-of-words-histogram.png", width = 7, height = 5)
+```
+
+
+
+```{r}
+#| label: fig-recipient
+#| fig-cap: "Share of comments directed at each intended recipient."
+#| fig-alt: "A bar chart showing the share of directed and broadcast comments."
+# ---- Bar chart: one bar per value of intended_recipient ----
+# Count the rows for each value of intended_recipient, keep the 15 biggest (a tie can keep a few more),
+# then draw one bar per value, longest at the top. Rows with no value are dropped first.
+# as.character() lets a TRUE/FALSE or number column work too. Inside ggplot() the pieces join
+# with +, not the pipe.
+research_methods_data %>%
+  filter(!is.na(intended_recipient)) %>%
+  count(intended_recipient) %>%
+  slice_max(n, n = 15) %>%
+  ggplot(aes(x = fct_reorder(as.character(intended_recipient), n), y = n)) +
+  geom_col() +
+  coord_flip() +
+  # Write the counts with commas (12,000), not 12000.
+  scale_y_continuous(labels = scales::label_comma()) +
+  labs(
+    title = "Number of comments by intended recipient",
+    x = "Number of comments",
+    y = "Code for intended recipient",
+    alt = "A bar chart showing the number of comments per intended recipient."
+  ) +
+  v2v::theme_v2v()
+
+# Save the chart to a picture file in your figures folder.
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/intended-recipient-bar.png", width = 7, height = 5)
+```
+
+
+
+## The Test
+
+<!--
+Paste the chunk that runs your test, and the one that gives its effect size.
+Then write the result as a sentence with its numbers: the test's name, its value, the
+degrees of freedom, p, and the effect size. The model sentences are in Chapter 13 of the
+book, in the "Write it up" boxes after each test:
+https://aura-lab.siue.edu/v2v/chapters/chapter13.html
+Report it here. What it means goes in the Discussion.
+-->
+Test 1: chi-squared test of independence, testing two categorical variables: medium (photo or video) and intended recipient (broadcast or direct). While the distribution of broadcast and direct comments was almost an even split for the video comments (62 broadcast, 63 direct), the photo comments were more skewed toward broadcast comments (70 broadcast, 36 direct). The chi-squared test of independence was significant, χ²(1, N = 231) = 6.33, p = .01, indicating that the distribution of intended recipient differs by medium. The effect size was calculated using Cramér's V, which was 0.17, indicating a small effect size.
+
+Test 2: independent samples t-test, testing the continuous variable of word count between the two mediums (photo and video). Photo posts produced shorter comments on average than video posts. The average word count for photo comments was 7 words, while the average word count for video comments was 31 words. The independent samples t-test was significant, t(229) = -8.53, p < .001, indicating that the average word count differs by medium. The effect size was calculated using Cohen's d, which was -1.12, indicating a large effect size.
+
+## Qualitative Themes
+
+<!--
+Write or paste here, from your Codebook and Qualitative Memo: at least three themes.
+Give each theme a short name in bold, two or three sentences on what it is, and at least
+one example from your material, quoted or described.
+-->
+While reading the material, I noticed that there were a lot of direct and broadcast
+comments, but I have not yet seen any comments that are directed at other commenters.
+This is probably because my study isn’t including comment replies, and that’s probably
+where any comment directed at another commenter would be found. However, the
+category is still necessary in the event that I do find comments directed at other
+commenters, as well as the unclassifiable category in case a comment doesn’t fit into any of
+the categories.
+
+An unexpected pattern I observed was that there tends to be a lot more video content on
+both platforms than photo content. I will take this into consideration when selecting the
+sample to make sure photo content is adequately represented.

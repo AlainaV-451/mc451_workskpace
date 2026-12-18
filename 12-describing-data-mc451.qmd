@@ -1,0 +1,360 @@
+---
+title: "Describing Data worksheet"
+subtitle: "MC 451 · Chapter 12 · Part 2 of 3 of the Twitch job"
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  echo: true
+---
+
+## Where this file goes
+
+Save this worksheet in the top folder of your course workspace, the folder open in VS Code, beside `README.md`, not inside `00_Inbox` or any other folder. Keep `twitch_analysis.RDS` in the folder named `data` beside it, or render stops with `cannot open the connection`: [Put a Worksheet in Your Workspace](https://aura-lab.siue.edu/v2v-hub/guides/mc451/14-put-a-worksheet-in-your-workspace.html).
+
+## The case
+
+You are the data analyst on a small study. Your client is the channel manager at a small creator
+agency that represents about a dozen Twitch streamers. The agency is about to pitch a sponsor on
+how engaged its streamers' chats are. Before the pitch, the manager wants three questions
+answered with data:
+
+1. Does chat in gaming channels look different from chat in non-gaming channels?
+2. Does a bigger audience change how people write?
+3. How much of chat is reaction (an emote, a cheer, a single word) and how much is commentary?
+
+**Where the job stands.** In Data Wrangling you built the table, `data/twitch_analysis.RDS`,
+with your thirty hand-coded messages inside it. The manager has not seen a number from it yet.
+
+**Your job.** Show the manager what is in the table before anything is tested: how often each
+category occurs, how long messages run, how two categories line up, and what the patterns look
+like in a chart. The manager does not read R, so every **Write:** prompt is a note to them.
+
+## Your assignment
+
+| Part | What you do | Why the client needs it |
+|---|---|---|
+| 1 | Frequency tables: count how often each category occurs | The manager sees how much of chat is gaming, large-audience, and reaction |
+| 2 | The three numbers: the mean, median, and standard deviation of message length | "How people write" becomes numbers the manager can compare |
+| 3 | The cross-tabulation: count viewer band against channel type | The manager sees whether audience size and channel type go together |
+| 4 | Three figures, each with alt text, a disclosure sentence, and an interpretation | A chart is what the manager can put in front of a sponsor |
+| Last | Explain this stage to the client, in one short paragraph | The manager gets what you found in plain language |
+
+The code sits in gray boxes called chunks, as in Data Wrangling. Work through them in order:
+
+1. Replace each blank, shown as `___`, with the code it needs.
+2. Click **Run Cell** at the top left of the gray box.
+3. Compare what R prints with **What you should see**.
+
+Where the worksheet says **Write:**, type your answer in your own words. Every task has a
+**Help** link. It opens the page that explains that task: what the blank needs, where to click,
+and what to do when R prints an error.
+
+## What to submit
+
+**75 points.** Due Friday, November 20, 11:59 PM, in Blackboard, under **Describing Data in R**.
+
+You turn in an R assignment as one ZIP file: your whole course workspace, the folder you have open in VS Code, packed into a single file. [How to make the ZIP](https://aura-lab.siue.edu/v2v-hub/guides/mc451/11-render-a-quarto-document.html#submit-your-work-as-one-zip-file). The ZIP must hold:
+
+- this worksheet, with every blank and every **Write:** filled
+- the HTML file with the same name, which you make in **Before you submit**
+- your [AI-use log](https://aura-lab.siue.edu/v2v-hub/resources/AI-use-log.docx)
+
+Rubric: [Describing Data in R rubric](https://aura-lab.siue.edu/v2v-hub/resources/rubrics/MC451-rubric-describing-data-in-r.pdf).
+
+## Setup
+
+```{r}
+#| label: setup
+library(tidyverse)     # tables and charts
+library(v2v)           # theme_v2v() and the course palette
+options(scipen = 10)  # long numbers such as timestamps print in full; p-values keep the usual form
+
+analysis <- read_rds("data/twitch_analysis.RDS")  # the table worksheet 1 saved
+dir.create("figures", showWarnings = FALSE)        # where every chart is saved
+
+analysis %>%
+  count(reaction_only)  # your hand-coded variable made it through
+```
+
+**What you should see:** your two coded groups adding to `30`, and `NA` with `35237`.
+[Help with Setup](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#setup)
+
+## Part 1: Frequency tables
+
+### Task 1.1: Channel type
+
+A frequency table says how often each category occurs. This one is done for you as the model.
+
+```{r}
+#| label: freq-channel-type
+analysis %>%
+  count(channel_type) %>%                  # messages per category
+  mutate(percent = round(100 * n / sum(n), 1))  # and as a share of all messages
+```
+
+**What you should see:** `gaming` `31309` (88.8%), `non-gaming` `3457` (9.8%), and `NA` `501`
+(1.4%).
+[Help with Task 1.1](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#task-1-1)
+
+### Task 1.2: Viewer band
+
+Build the same table for `viewer_band`.
+
+```{r}
+#| label: freq-viewer-band
+analysis %>%
+  count(viewer_band) %>%
+  mutate(percent = round(100 * n / sum(n), 1))
+```
+
+**What you should see:** `small` `27766` (78.7%), `medium` `5501` (15.6%), `large` `2000` (5.7%).
+[Help with Task 1.2](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#task-1-2)
+
+### Task 1.3: Your hand-coded variable
+
+Only thirty messages carry a code. Keep those rows first, or the table is mostly `NA`.
+
+```{r}
+#| label: freq-reaction
+analysis %>%
+  filter(!is.na(reaction_only)) %>%  # only the thirty coded messages
+  count(reaction_only) %>%
+  mutate(percent = round(100 * n / sum(n), 1))
+```
+
+**What you should see:** two rows adding to `30`.
+[Help with Task 1.3](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#task-1-3)
+
+**Write:** two to three sentences for the client on the three tables: what they show, and what
+they do not. Name the numbers.
+
+*Your answer:* Table 1 shows the distribution of channel types: gaming, non-gaming, and NA. Table 2 shows the distribution of viewer bands: small, medium, and large. Table 3 shows the distribution of messages between two categories: commentary and reaction. These tables provide a summary of the data, but they do not show any relationships or patterns between the variables.
+
+## Part 2: The three numbers
+
+### Task 2.1: Message length, all messages
+
+```{r}
+#| label: length-all
+analysis %>%
+  summarize(
+    n      = sum(!is.na(message_length)),
+    mean   = mean(message_length, na.rm = TRUE),
+    median = median(message_length, na.rm = TRUE),
+    sd     = sd(message_length, na.rm = TRUE)
+  )
+```
+
+**What you should see:** `n` `35263`, `mean` `29.0`, `median` `17`, `sd` `41.2`.
+[Help with Task 2.1](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#task-2-1)
+
+### Task 2.2: By channel type, and by your code
+
+Fill the grouping variable, then the filter that keeps only your coded messages.
+
+```{r}
+#| label: length-by-group
+analysis %>%
+  filter(!is.na(channel_type)) %>%
+  group_by(channel_type) %>%
+  summarize(
+    n      = n(),
+    mean   = mean(message_length, na.rm = TRUE),
+    median = median(message_length, na.rm = TRUE),
+    sd     = sd(message_length, na.rm = TRUE)
+  )
+
+analysis %>%
+  filter(!is.na(reaction_only)) %>%
+  group_by(reaction_only) %>%
+  summarize(
+    n      = n(),
+    mean   = mean(message_length),
+    median = median(message_length),
+    sd     = sd(message_length),
+    max    = max(message_length)
+  )
+```
+
+**What you should see:** `gaming` n `31309`, mean `28.5`, median `17`, sd `38.5`; `non-gaming`
+n `3457`, mean `33.7`, median `16`, sd `60.7`. Then one row for each of your two coded groups.
+[Help with Task 2.2](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#task-2-2)
+
+**Write:** two to three sentences for the client. Where do the mean and the median disagree, and
+what does the gap tell you about the shape of message length?
+
+*Your answer:* The mean message length is much higher for commentary messages than for reaction messages, as is the median message length. The mean message length is slightly higher for messages on non-gaming channels than for gaming channels, however the median message length is slightly lower. This tells us that the distribution of message lengths is skewed, with a few long messages pulling the mean up.
+
+## Part 3: The cross-tabulation
+
+### Task 3.1: Viewer band by channel type
+
+```{r}
+#| label: crosstab
+analysis %>%
+  filter(!is.na(channel_type)) %>%
+  count(viewer_band, channel_type) %>%                   # viewer band as the rows, channel type as the columns
+  pivot_wider(names_from = channel_type, values_from = n, values_fill = 0)   # one column per channel type
+```
+
+**What you should see:** three rows of counts. `small`: `25309` gaming, `2457` non-gaming.
+`medium`: `4000` and `1000`. `large`: `2000` and `0`.
+[Help with Task 3.1](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#task-3-1)
+
+### Task 3.2: As proportions of each band
+
+The same counts as shares of each band.
+
+```{r}
+#| label: crosstab-shares
+analysis %>%
+  filter(!is.na(channel_type)) %>%
+  count(viewer_band, channel_type) %>%
+  group_by(viewer_band) %>%                           # shares within each band, not across the table
+  mutate(share = round(n / sum(n), 3))
+```
+
+**What you should see:** non-gaming is `0.088` of the small band and `0.2` of the medium band.
+The large band has no non-gaming row.
+[Help with Task 3.2](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#task-3-2)
+
+**Write:** two to three sentences for the client on the cross-tabulation. What does it show, and
+what can it not show yet?
+
+*Your answer:* The tables show that the majority of messages came from small viewer bands, and that gaming channels had more messages than non-gaming channels across all viewer bands.
+
+## Part 4: Figures
+
+Each figure is built, saved to `figures/` by the code that makes it, and carries alt text you
+write on its `#| fig-alt:` line. After each one, **Write:** one sentence disclosing a choice you
+made in it (a cap on an axis, which categories you kept, a bin width), and two to three
+sentences of interpretation for the client.
+
+### Task 4.1: Channel type within each viewer band
+
+A proportion bar chart of the cross-tabulation. Fill the fill aesthetic and the position that
+makes every bar the same height.
+
+```{r}
+#| label: fig-band-type
+#| fig-alt: "The chart shows the proportion of messages from each viewer band that came from each channel type: gaming and non-gaming."
+fig_band_type <- analysis %>%
+  filter(!is.na(channel_type)) %>%
+  ggplot(aes(x = viewer_band, fill = channel_type)) +
+  geom_bar(position = "fill") +                        # every bar scaled to 100%
+  scale_y_continuous(labels = scales::percent_format()) +
+  scale_fill_v2v() +
+  labs(title   = "Channel type within each viewer band",
+       x       = "Viewer band (channel's median viewers)",
+       y       = "Share of messages",
+       fill    = "Channel type",
+       caption = "Source: v2v Twitch corpus, November 18 to 24, 2018. 501 messages with no channel type left out.") +
+  theme_v2v()
+
+fig_band_type
+ggsave("figures/band-by-type.png", fig_band_type, width = 7, height = 4.5, dpi = 300)
+```
+
+**What you should see:** three bars of equal height, and `band-by-type.png` in `figures/`.
+[Help with Task 4.1](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#task-4-1)
+
+**Write:** the disclosure sentence, then two to three sentences of interpretation.
+
+*Your answer:* Disclosure statement: each viewer band is displayed as the same height to show proportion of messages, not overall amount compared to one another.
+ The chart shows the proportion of messages from each viewer band that came from each channel type: gaming and non-gaming. It shows that the majority of messages across all viewer bands came from gaming channels.
+
+### Task 4.2: Message length by your code
+
+The thirty coded messages, as a boxplot. Fill the variable on the x axis and the geom.
+
+```{r}
+#| label: fig-length-reaction
+#| fig-alt: "A boxplot showing message length in characters by message type: commentary and reaction."
+fig_length_reaction <- analysis %>%
+  filter(!is.na(reaction_only)) %>%
+  ggplot(aes(x = reaction_only, y = message_length)) +
+  geom_boxplot(outlier.shape = NA) +   # no outlier dots here; the points below show every message
+  geom_jitter(width = 0.15, alpha = 0.6) +   # every one of the thirty, shown as a point
+  labs(title   = "Message length by message type",
+       x       = "Hand-coded message type",
+       y       = "Characters",
+       caption = "Source: 30 hand-coded messages, 15 each from bobross and giantwaffle.") +
+  theme_v2v()
+
+fig_length_reaction
+ggsave("figures/length-by-reaction.png", fig_length_reaction, width = 6, height = 4.5, dpi = 300)
+```
+
+**What you should see:** two boxes, and `length-by-reaction.png` in `figures/`.
+[Help with Task 4.2](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#task-4-2)
+
+**Write:** the disclosure sentence, then two to three sentences of interpretation.
+
+*Your answer:* Disclosure statement: the data in this chart consists of a sample of 30 hand-coded messages, 15 each from two channels.
+The figure shows that overall, commentary has slightly longer messages, but it also has a few very long messages that are outliers from the rest, while the reaction category has one outlier that is far longer than the rest of the messages.
+
+### Task 4.3: A figure of your own choice
+
+Choose the variable and the chart, and let the R Companion write it. Then fill in its title, axis
+labels, and caption, and keep the `fig_own <-` and `ggsave()` lines so the figure is saved.
+[Help with Task 4.3](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#task-4-3)
+
+
+```{r}
+#| fig-alt: "A bar chart showing the number of messages by type: commentary and reaction."
+# ---- Bar chart: one bar per value of reaction_only ----
+# Count the rows for each value of reaction_only, keep the 15 biggest (a tie can keep a few more),
+# then draw one bar per value, longest at the top. Rows with no value are dropped first.
+# as.character() lets a TRUE/FALSE or number column work too. Inside ggplot() the pieces join
+# with +, not the pipe.
+analysis %>%
+  filter(!is.na(reaction_only)) %>%
+  count(reaction_only) %>%
+  slice_max(n, n = 15) %>%
+  ggplot(aes(x = fct_reorder(as.character(reaction_only), n), y = n)) +
+  geom_col() +
+  coord_flip() +
+  # Write the counts with commas (12,000), not 12000.
+  scale_y_continuous(labels = scales::label_comma()) +
+  labs(
+    title = "Number of messages by type",
+    x = "Number of messages",
+    y = "Message type",
+    alt = "A bar chart showing the number of messages by type."
+  ) +
+  v2v::theme_v2v()
+
+# Save the chart to a picture file in your figures folder.
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/reaction-only-bar.png", width = 7, height = 5)
+```
+
+
+**Write:** one sentence on why you chose this chart for this variable, the disclosure sentence,
+and two to three sentences of interpretation.
+
+*Your answer:* Disclosure statement: the data in this chart is from a sample of 30 hand-coded messages, 15 each from two channels.
+I chose this chart to visualize the distribution of messages by type. It shows that there are more commentary messages than reaction messages.
+
+## Explain this stage to the client
+
+**Write:** one short paragraph, in plain language, that you would send to the channel manager.
+Say what you did at this stage (what you counted, measured, and charted), what it shows about
+the three questions they asked, and what it does not show yet: a description says how the
+numbers sit, not whether a difference is bigger than chance, and that is worksheet 3. No R, no
+column names, no jargon the manager would have to look up. Name the numbers that matter to
+them.
+
+*Your paragraph:* Question one can be answered by the table showing message length by channel type (gaming vs. non-gaming), which shows that the average message length is higher for non-gaming channels. Since gaming channels make up the majority of large and medium viewer bands according to "channel type within each viewer band", we could infer that longer messages have a correlation with smaller viewer bands, which can help answer question 2. Question 3 can be answered by the table "number of messages by type", which shows the number of each type from a sample of 30 messages. However, these results do not show whether the results are statistically significant or due to chance, which will be adressed in worksheet 3.
+
+## Before you submit
+
+- [ ] No `___` and no `YOUR TURN` is left anywhere in the file.
+- [ ] Every figure has its own alt text, a disclosure sentence, and an interpretation.
+- [ ] `figures/` holds the three saved charts.
+- [ ] The paragraph to the client is written, and it names what this stage does not show yet.
+- [ ] The worksheet renders without an error.
+
+[Help with rendering and submitting](https://aura-lab.siue.edu/v2v-hub/resources/help/describing-data.html#before-you-submit)

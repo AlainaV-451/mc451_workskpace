@@ -1,0 +1,159 @@
+**Import the data file**
+
+```{r}
+# ---- Load the tidyverse, the course package, and your data file ----
+library(tidyverse)
+library(v2v)
+
+# Print big numbers in full (20000000, not 2e+07) for the rest of this session. Very small
+# p-values still print the usual way (< 2e-16), so test results look like the course pages.
+options(scipen = 10)
+
+# Read the Excel sheet and name it research_methods_data. readxl comes with the tidyverse but is not
+# loaded by library(tidyverse), so it is named in full. Prints nothing.
+# clean_names() then rewrites the column names in lower case with underscores (Pass 1 becomes
+# pass_1), so you can type them without backticks.
+research_methods_data <- readxl::read_excel("Research Methods Data.xlsx", sheet = "Data") %>%
+  janitor::clean_names()
+
+# Look at every column: its name, its type, and its first values.
+glimpse(research_methods_data)
+```
+
+```{r}
+#| label: read-codes
+codes <- readxl::read_excel("Research Methods Data.xlsx") %>%  # the form you filled in
+  clean_names()                                 # lowercase, underscores
+```
+```{r}
+#| label: codes-factor
+codes <- codes %>%
+  mutate(platform = factor(platform,
+                                levels = c("0", "1"),
+                                labels = c("youtube", "instagram"))) %>%
+  select(id, platform)  # only the key and the code; the message text stays in the package data
+
+codes %>%
+  count(platform)
+```
+
+```{r}
+#| label: codes-factor
+codes <- codes %>%
+  mutate(media_type = factor(media_type,
+                                levels = c("0", "1"),
+                                labels = c("photo", "video"))) %>%
+  select(id, media_type)  # only the key and the code; the message text stays in the package data
+
+codes %>%
+  count(media_type)
+```
+
+```{r}
+#| label: codes-factor
+codes <- codes %>%
+  mutate(intended_recipient = factor(intended_recipient,
+                                levels = c("2", "1"),
+                                labels = c("broadcast", "direct"))) %>%
+  select(id, intended_recipient)  # only the key and the code; the message text stays in the package data
+
+codes %>%
+  count(intended_recipient)
+```
+
+
+```{r}
+# ---- Total, smallest, middle, average, and biggest of number_of_words ----
+# One row back. na.rm = TRUE skips rows with no number_of_words. median() is the middle value once the
+# values are sorted; mean() is the average.
+research_methods_data %>%
+  summarize(
+    total = sum(number_of_words, na.rm = TRUE),
+    smallest = min(number_of_words, na.rm = TRUE),
+    middle = median(number_of_words, na.rm = TRUE),
+    average = mean(number_of_words, na.rm = TRUE),
+    biggest = max(number_of_words, na.rm = TRUE)
+  )
+```
+
+```{r}
+# ---- Summary by group: number_of_words for each value of media_type ----
+# For each value of media_type: how many rows, and the mean, median, and standard deviation of
+# number_of_words. Rows with no media_type are dropped first; na.rm = TRUE skips a missing number_of_words.
+research_methods_data %>%
+  filter(!is.na(media_type)) %>%
+  group_by(media_type) %>%
+  summarize(
+    n = n(),
+    mean = mean(number_of_words, na.rm = TRUE),
+    median = median(number_of_words, na.rm = TRUE),
+    sd = sd(number_of_words, na.rm = TRUE)
+  )
+```
+
+```{r}
+# ---- Summary by group: intended_recipient for each value of media_type ----
+# For each value of media_type: how many rows, and the mean, median, and standard deviation of
+# intended_recipient. Rows with no media_type are dropped first; na.rm = TRUE skips a missing intended_recipient.
+research_methods_data %>%
+  filter(!is.na(media_type)) %>%
+  group_by(media_type) %>%
+  summarize(
+    n = n(),
+    mean = mean(intended_recipient, na.rm = TRUE),
+    median = median(intended_recipient, na.rm = TRUE),
+    sd = sd(intended_recipient, na.rm = TRUE)
+  )
+```
+
+
+```{r}
+# ---- Load the tidyverse, the course package, and your data file ----
+# Print big numbers in full (20000000, not 2e+07) for the rest of this session. Very small
+# p-values still print the usual way (< 2e-16), so test results look like the course pages.
+options(scipen = 10)
+
+# Read the Excel sheet and name it research_methods_data. readxl comes with the tidyverse but is not
+# loaded by library(tidyverse), so it is named in full. Prints nothing.
+# clean_names() then rewrites the column names in lower case with underscores (Pass 1 becomes
+# pass_1), so you can type them without backticks.
+research_methods_data <- readxl::read_excel("Research Methods Data.xlsx", sheet = "Data") %>%
+  janitor::clean_names()
+
+# Look at every column: its name, its type, and its first values.
+glimpse(research_methods_data)
+```
+
+
+```{r}
+#| label: settings
+analysis <- read_xl::read_excel("Research Methods Data.xlsx", sheet = "Data") %>%
+  transmute(
+    outcome   = number_of_words,,
+    group2    = factor(media_type),        # your thirty hand-coded messages
+    group3    = factor(intended_recipient),
+    cat_a     = factor(media_type),
+    cat_b     = factor(intended_recipient)
+  )
+
+glimpse(analysis)
+```
+
+```{r}
+# ---- Chi-square test of independence: cat_a by cat_b ----
+# The observed counts in the form the test reads: one row per value of cat_a, one column
+# per value of cat_b. Name it counts, so the lines below reuse it.
+counts <- xtabs(~ cat_a + cat_b, data = analysis)
+
+# N, the number of messages the test used.
+sum(counts)
+
+# The test, named chi so the lines below reuse it. X-squared is chi-square, df is its degrees
+# of freedom, and p-value is p.
+chi <- chisq.test(counts)
+chi
+
+# The effect size: Cramer's V with its 95% confidence interval. Below 0.1 is negligible, 0.1
+# small, 0.3 medium, and 0.5 or more large.
+cramers_v(counts, adjust = FALSE)
+```

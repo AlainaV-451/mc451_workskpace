@@ -1,0 +1,14 @@
+# Reflection {.unnumbered}
+
+<!--
+WHAT GOES HERE (Reflection row, 15 points)
+
+One paragraph, outside IMRaD, that names all four:
+- what proved harder than you expected,
+- where a coding rule was unclear once you used it,
+- what your data could not answer,
+- what a second attempt would change.
+It is graded on candor and precision, not on whether the study went well.
+-->
+Something that proved harder than expected was wrangling, describing, and inferencing the data from my own dataset with limited experience coding in R. One coding rule that I created from edge cases, but was unclear when I used it, was the rule that when it was clear a commenter made a mistake or forgot to hit space, it should be counted as two words. Trying to pick up and account for commenter's mistakes was unclear and confusing as a coding rule, so if I repeated the study I would remove that rule.
+Something that my data could not answer was whether the observed differences in the two engagement variables was due to platform or medium, because platform and medium were tied together in my dataset, with all photo comments being from Instagram and all video comments being from YouTube. If I were to redo the study with more time and resources, I would isolate those variables, collecting both photo and video comments from each platform.
