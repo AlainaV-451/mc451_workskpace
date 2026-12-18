@@ -9,6 +9,7 @@ Paste your reference list here, one entry per paragraph, in alphabetical order.
 - One citation style, the one you named on the first page, used for every entry.
 - Every source you cite in the paper is in this list, and every entry here is cited.
 -->
+References follow APA 7th edition.
 
 Carlson, J. R., & Zmud, R. W. (1999). Channel expansion theory and the experiential nature of media richness perceptions. Academy of Management Journal, 42(2), 153-170.
 
